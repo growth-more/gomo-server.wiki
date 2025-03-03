@@ -22,7 +22,12 @@ Car car = new Car(engine, wheel, seat, door, transmission);
 <br>
 
 ```java
-INSERT INTO ~~
+INSERT INTO engine (id, status1, status2, status3) VALUES (1, 'ACTIVE', 'RUNNING', 'READY');
+INSERT INTO wheel (id, status1, status2, status3) VALUES (1, 'NEW', 'BALANCED', 'INSTALLED');
+INSERT INTO seat (id, status1, status2, status3) VALUES (1, 'CLEAN', 'ADJUSTED', 'INSTALLED');
+INSERT INTO door (id, status1, status2, status3) VALUES (1, 'LOCKED', 'SEALED', 'INSTALLED');
+INSERT INTO transmission (id, status1, status2, status3) VALUES (1, 'GEARED', 'SMOOTH', 'INSTALLED');
+INSERT INTO car (id, engine_id, wheel_id, seat_id, door_id, transmission_id) VALUES (1, 1, 1, 1, 1, 1);
 ```
 
 <br>
