@@ -11,3 +11,6 @@
 #5. [API 사용 편의성이 향상되는 문서화 방법]()
 
 #6. [테스트 환경에서 외부 시스템을 효과적으로 격리하는 방법]()
+
+## Authentification
+#1. [JWT란?](https://github.com/GOMO-GrowthMore/gomo-server/wiki/JWT%EB%9E%80%3F)
