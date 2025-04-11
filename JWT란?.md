@@ -10,7 +10,7 @@ HTTP는 기본적으로 state-less를 지향하기 때문에, JWT는 사용자�
 JWT는 3가지 부분으로 구성되어 있으며 `.`을 구분자로 Header, Payload, Signature를 나타내고 있습니다. 각 부분은 Base64Url 형식으로 Encode되어 JWT의 구성 요소로 포함됩니다.
 토큰의 구성 요소들은 https://jwt.io 를 통해 직접 확인할 수 있습니다.
 ## Header
-Header에는 암호화 알고리즘에 대한 정보와 타입정보가 저장되어 있다. JWT는 주로 `HMAC SHA256` or `RSA`를 통해 암호화 됩니다.
+Header에는 암호화 알고리즘에 대한 정보와 타입정보가 저장되어 있습니다. JWT는 주로 `HMAC SHA256` or `RSA`를 통해 암호화 됩니다.
 ```json
 {
     "alg": "HS256",
@@ -31,20 +31,20 @@ Payload는 토큰에 담길 실제 데이터를 나타냅니다. 클레임은 �
 ```
 ## Signature
 Signature는 해당 토큰의 위변조를 방지하기 위한 서명입니다. 서명은 아래와 같이 구성됩니다.
-```Json
+```text
 HMACSHA256(
   base64UrlEncode(header) + "." + base64UrlEncode(payload),
   secret
 )
 ```
 ##  AccessToken, Refresh Token?
-저희 GOMO 팀에서는 보안 요소를 고려해 Access Token 과 Refresh Token으로 나누어 인증을 취하는 방식을 채택하였습니다.
+GOMO 팀에서는 보안 요소를 고려해 Access Token 과 Refresh Token으로 나누어 인증을 취하는 방식을 채택하였습니다.<br/>
 우선 Access Token은, 사용자의 정보가 담긴 토큰으로, 해당 토큰을 Authorization 헤더에 포함시켜 서버에 요청을 보내게 됩니다. 보다 짧은 expiration time을 할당하여 토큰 탈취에 대한 피해를 최소화 하고자 하였습니다.
 다음으로 Refresh Token은, 새로운 Access Token을 재발급하기 위해 사용하는 토큰으로, 저희 팀에서는 해당 토큰을 Redis에 넣어두고 유저의 세션을 관리하고 있습니다.
 
 ## RTR 기법
-GOMO 팀에서는 Refresh Token Rotation(RTR) 기법을 적용하여, 토큰 탈취에 대한 보안성을 강화하였습니다. RTR 기법이란, Refresh Token을 사용할 때마다 새로운 Refresh Token을 발급하고, 이전 것을 폐기하는 방식을 말합니다.
-당초, 저희는 해당 기법을 염두에 두고 적용한 것은 아닙니다. 사용자의 편의성을 위해, Refresh Token의 유지 시간을 늘릴 목적으로 Access Token을 재발급 함과 동시에 새로운 Refresh Token을 발급하도록 하였고, 이전의 Refresh Token은 오용을 방지하기 위해 삭제했었습니다.
+GOMO 팀에서는 Refresh Token Rotation(RTR) 기법을 적용하여, 토큰 탈취에 대한 보안성을 강화하였습니다. RTR 기법이란, Refresh Token을 사용할 때마다 새로운 Refresh Token을 발급하고, 이전 것을 폐기하는 방식을 말합니다.<br/>
+당초, 저희는 해당 기법을 염두에 두고 적용한 것은 아닙니다. 사용자의 편의성을 위해, Refresh Token의 유지 시간을 늘릴 목적으로 Access Token을 재발급 함과 동시에 새로운 Refresh Token을 발급하도록 하였고, 이전의 Refresh Token은 오용을 방지하기 위해 삭제했었습니다.<br/>
 결과적으로, 이 기법을 통해 보안성이 한층 강화되었습니다.
 
 # Authentification Flow
