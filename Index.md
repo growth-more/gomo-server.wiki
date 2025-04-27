@@ -13,4 +13,5 @@
 #6. [테스트 환경에서 외부 시스템을 효과적으로 격리하는 방법]()
 
 ## Authentification
-#1. [JWT란?](https://github.com/GOMO-GrowthMore/gomo-server/wiki/JWT%EB%9E%80%3F)
+#1. [JWT 도입기](https://github.com/GOMO-GrowthMore/gomo-server/wiki/JWT-%EB%8F%84%EC%9E%85%EA%B8%B0)
+#2. [OAuth 도입과정](https://github.com/GOMO-GrowthMore/gomo-server/wiki/OAuth-%EB%8F%84%EC%9E%85%EA%B3%BC%EC%A0%95)
